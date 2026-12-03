@@ -24,7 +24,7 @@ const MILESTONES: {
     status: "WE ARE HERE",
     title: "Secure our home",
     description:
-      "We’re evaluating locations in the Boise metro area, including West Boise and Eagle.",
+      "We’re evaluating locations in the Boise metro area.",
     active: true,
   },
   {

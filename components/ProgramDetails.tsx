@@ -20,7 +20,7 @@ const DETAILS_BEFORE: { term: string; description: string }[] = [
   },
   {
     term: "Location",
-    description: "Boise metro area, with West Boise and Eagle under active consideration",
+    description: "Boise metro area",
   },
   {
     term: "Opening",
