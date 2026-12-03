@@ -63,6 +63,11 @@ export default function Footer() {
                   Survey
                 </Link>
               </li>
+              <li>
+                <Link href="/caregiver-resources" className="hover:text-terracotta-400">
+                  Caregiver Resources
+                </Link>
+              </li>
             </ul>
           </div>
 

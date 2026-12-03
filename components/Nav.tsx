@@ -7,14 +7,17 @@ import { track } from "@/lib/analytics";
 
 // Careers remains reachable from the footer only — see Footer.tsx's
 // "Explore" list — kept out of this primary nav to keep it focused on the
-// homepage's own sections plus About and Contact. Contact added 2026-11
-// right after About, styled as a plain nav link like its neighbors, not a
-// second button (Join Our Interest List stays the only CTA here).
+// homepage's own sections plus About, Contact, and Resources. Contact
+// added 2026-11 right after About; Resources added 2026-12 (links to
+// /caregiver-resources) at the end, after Contact. Both styled as plain
+// nav links like their neighbors, not a second button (Join Our Interest
+// List stays the only CTA here).
 const NAV_LINKS = [
   { href: "/#approach", label: "Our Approach" },
   { href: "/#details", label: "Program Details" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: "/caregiver-resources", label: "Resources" },
 ];
 
 export default function Nav() {
