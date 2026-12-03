@@ -201,14 +201,14 @@ export const RESOURCE_SECTIONS: ResourceSection[] = [
       },
       {
         org: "Area Agency on Aging",
-        // Verified 2026-12-03: aging.idaho.gov/information-assistance/ is
-        // the general intake page (eligibility, cost, what services you
-        // may qualify for) — it doesn't itself mention household chores by
-        // name; that's a separate "Home Maintenance & Repair Assistance"
-        // (Chore) page. Since Information & Assistance is where chore
-        // eligibility actually gets assessed, the copy below was adjusted
-        // slightly ("home repairs" added) to stay accurate while keeping
-        // this single link. Flagged in the delivery report.
+        // Verified 2026-12-03, confirmed again 2026-12-03: the AAA's own
+        // service list includes Home-Delivered Meals, Homemaker, Respite,
+        // and Chore (which covers home repairs and maintenance), so
+        // "household chores, home repairs" below matches their own
+        // wording. This links to the general intake page
+        // (aging.idaho.gov/information-assistance/) rather than a
+        // program-specific page, since that's where chore eligibility
+        // actually gets assessed.
         description:
           "Ask about help with household chores, home repairs, and what other services you may qualify for.",
         url: "https://aging.idaho.gov/information-assistance/",
