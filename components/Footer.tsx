@@ -44,6 +44,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/caregiver-resources" className="hover:text-terracotta-400">
+                  Caregiver Resources
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="hover:text-terracotta-400">
                   About
                 </Link>
@@ -61,11 +66,6 @@ export default function Footer() {
               <li>
                 <Link href="/survey" className="hover:text-terracotta-400">
                   Survey
-                </Link>
-              </li>
-              <li>
-                <Link href="/caregiver-resources" className="hover:text-terracotta-400">
-                  Caregiver Resources
                 </Link>
               </li>
             </ul>
