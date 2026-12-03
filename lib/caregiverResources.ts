@@ -54,11 +54,11 @@ export const START_HERE: StartHereEntry[] = [
     org: "Family Caregiver Navigator",
     description: "Offers free guidance to family and friend caregivers.",
     // Verified 2026-12-03: caregivernavigator.org confirms the name and
-    // this exact phone number. The word "free" isn't on the org's own
-    // page, though it's consistent with how partner materials (Idaho
-    // Caregiver Alliance / Boise State) describe this service — flagged in
-    // the delivery report as the one line not independently confirmable
-    // from the org's own site.
+    // this exact phone number. "Free" confirmed 2026-12-03 — the org's own
+    // site describes this as a free pilot program available to all
+    // Idahoans. Worth a quick recheck before launch, since a pilot can end
+    // or change terms; if it does, update this description and phone
+    // number together.
     phone: { display: "208-426-5899", href: "tel:+12084265899" },
     website: { label: "Website", url: "https://caregivernavigator.org/" },
   },
