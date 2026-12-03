@@ -153,14 +153,14 @@ export const RESOURCE_SECTIONS: ResourceSection[] = [
         org: "Southwest Idaho Area Agency on Aging",
         description:
           "A starting point if you need a different schedule or level of respite.",
-        // Verified 2026-12-03: this directory page itself doesn't use the
-        // words "schedule" or "respite" — it lists contact info for the
-        // regional AAA offices. Respite and chore-type services are
-        // assessed through those same offices (confirmed on
-        // aging.idaho.gov/information-assistance/), so this is still the
-        // right front door for that ask; flagged in the delivery report in
-        // case a more specific respite page is preferred later.
-        url: "https://aging.idaho.gov/area-agencies-on-aging/",
+        // Updated 2026-12-03 to the agency's own site (a3ssa.com, legal
+        // name Area 3 Senior Services Agency), replacing the earlier link
+        // to the state's generic AAA directory page. Confirmed the
+        // homepage itself lists "Respite" and "Homemaker" under "Stay at
+        // Home," so this is now a more specific match for the description
+        // above, not just a front door to it. Main line 208-898-7060,
+        // toll-free 1-844-850-2883, Monday through Friday 8:00 to 4:30.
+        url: "https://www.a3ssa.com/",
       },
       {
         org: "The Day House · Coming soon to the Boise area",
