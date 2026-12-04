@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import {
   FOOTER_NOTE,
@@ -11,6 +12,7 @@ import {
 import StartHereCard from "@/components/caregiver-resources/StartHereCard";
 import ResourceAccordion from "@/components/caregiver-resources/ResourceAccordion";
 import ResourceItem from "@/components/caregiver-resources/ResourceItem";
+import workbookCover from "@/public/resources/navigating-dementia-workbook-cover.png";
 
 export const metadata = pageMetadata({
   title: "Caregiver Resources in Boise & the Treasure Valley",
@@ -102,21 +104,38 @@ export default function CaregiverResourcesPage() {
         </div>
       </div>
 
-      {/* 4. Workbook callout — visible without opening a section */}
-      <div className="mt-14 max-w-2xl rounded-2xl border border-ink/10 bg-sage-50 p-6 shadow-soft sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-wide text-sage-700">
-          {WORKBOOK_CALLOUT.heading}
-        </p>
-        <p className="mt-2 text-xl font-semibold text-ink">{WORKBOOK_CALLOUT.title}</p>
-        <p className="mt-2 text-base text-ink-700">{WORKBOOK_CALLOUT.description}</p>
-        <a
-          href={WORKBOOK_CALLOUT.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-secondary mt-4 inline-flex"
-        >
-          {WORKBOOK_CALLOUT.linkLabel}
-        </a>
+      {/* 4. Workbook callout — visible without opening a section. Text and
+          button stack above the cover image on mobile; the image moves to
+          the right of the button at sm and up, where there's room for it
+          beside the text instead of below it. */}
+      <div className="mt-14 max-w-3xl rounded-2xl border border-ink/10 bg-sage-50 p-6 shadow-soft sm:p-8">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wide text-sage-700">
+              {WORKBOOK_CALLOUT.heading}
+            </p>
+            <p className="mt-2 text-xl font-semibold text-ink">{WORKBOOK_CALLOUT.title}</p>
+            <p className="mt-2 text-base text-ink-700">{WORKBOOK_CALLOUT.description}</p>
+            <a
+              href={WORKBOOK_CALLOUT.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary mt-4 inline-flex"
+            >
+              {WORKBOOK_CALLOUT.linkLabel}
+            </a>
+          </div>
+
+          {/* Decorative: the cover's title and publisher are already in the
+              text above, so this doesn't need its own alt text — a screen
+              reader would otherwise announce the same thing twice. */}
+          <Image
+            src={workbookCover}
+            alt=""
+            aria-hidden="true"
+            className="w-40 shrink-0 self-center rounded-xl2 shadow-soft sm:w-48"
+          />
+        </div>
       </div>
 
       {/* 5. Footer note — page-local, sits above the site-wide Footer, not
