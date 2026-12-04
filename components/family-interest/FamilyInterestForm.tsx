@@ -60,7 +60,7 @@ export default function FamilyInterestForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const startedTracking = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const isFirstRender = useRef(true);
+  const prevStep = useRef(step);
 
   // Moving between step 1 → step 2 → done/skipped swaps in shorter content,
   // so without this the page keeps whatever scroll position it had and the
@@ -76,11 +76,23 @@ export default function FamilyInterestForm() {
   // confirmation, matching what a visitor sees arriving at this section
   // any other way. scroll-mt-28 lives on that section (see
   // FamilyInterestSection.tsx) so the sticky nav still doesn't cover it.
+  //
+  // 2026-12 bug fix: this used to guard the first run with a one-shot
+  // `isFirstRender` boolean ref that flipped to false and stayed false.
+  // That's correct for a real single mount, but React 18 Strict Mode
+  // (on in next.config.js) deliberately runs effects twice in development
+  // only — mount, cleanup, mount again — to surface missing cleanup bugs.
+  // The boolean had already flipped to false after the first of those two
+  // dev-only passes, so the second pass sailed past the guard and
+  // scrolled/focused into the form on every fresh page load, confirmed via
+  // Playwright (scrollY went from 0 to ~2560px before the page ever
+  // settled). Comparing against the previous step value instead is
+  // idempotent — replaying the same no-op comparison twice still no-ops —
+  // so it survives the double invoke in dev and behaves identically in
+  // production, where effects only run once anyway.
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
+    if (prevStep.current === step) return;
+    prevStep.current = step;
     const scrollTarget = containerRef.current?.closest("section") ?? containerRef.current;
     containerRef.current?.focus({ preventScroll: true });
     scrollTarget?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -184,11 +196,13 @@ export default function FamilyInterestForm() {
 
       {(step === "one" || step === "two") && (
         <>
-          <div className="mb-8 flex items-center gap-3 text-sm font-semibold text-ink-500">
-            <span className={step === "one" ? "text-sage-700" : ""}>Step 1 of 2 · Contact information</span>
-            {step === "two" && <span className="text-sage-700">→ Step 2 of 2 · Optional survey</span>}
-          </div>
-
+          {/* No "Step 1 of 2" / "Step 2 of 2" counter here (2026-12 homepage
+              shorten) — framing step one as part of a two-step process
+              implied a commitment before a visitor even knew what step two
+              was. Step two's own heading below ("You're on the list.") and
+              its "every question is optional" / "Skip This Survey" copy
+              already make clear that signup is complete and the survey is
+              optional, without counting steps to get there. */}
           {step === "one" && (
             <form onSubmit={handleStepOneSubmit} noValidate>
               <FamilyInterestStepOne value={stepOne} errors={errors} onChange={handleStepOneChange} />

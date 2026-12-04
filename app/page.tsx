@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import OurApproach from "@/components/OurApproach";
 import ProgramDetails from "@/components/ProgramDetails";
-import GettingStarted from "@/components/GettingStarted";
+import HomeFAQ from "@/components/HomeFAQ";
 import FamilyInterestSection from "@/components/family-interest/FamilyInterestSection";
-import FounderLine from "@/components/FounderLine";
-import LaunchRoadmap from "@/components/LaunchRoadmap";
 import MobileStickyCta from "@/components/MobileStickyCta";
+
+// 2026-12 homepage shorten: GettingStarted ("How it will work"),
+// FounderLine (folded into OurApproach.tsx instead), and LaunchRoadmap
+// (the full opening-progress timeline) are no longer rendered on the
+// homepage. None of the three files were deleted or moved to another
+// page — they're kept as-is, unused, same as Pillars.tsx and
+// DayInLife.tsx already were for /our-approach.
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -77,11 +82,9 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSON_LD) }}
       />
       <Hero />
-      <OurApproach />
       <ProgramDetails />
-      <GettingStarted />
-      <FounderLine />
-      <LaunchRoadmap />
+      <OurApproach />
+      <HomeFAQ />
       <FamilyInterestSection />
       <MobileStickyCta />
     </>

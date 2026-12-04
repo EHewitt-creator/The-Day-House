@@ -1,17 +1,24 @@
-"use client";
-
-import Link from "next/link";
-import { track } from "@/lib/analytics";
-
 // Single-column hero: the previous right-hand card (logo mark, tagline,
 // location badge) was dropped as repetitive with the logo already shown in
 // the header nav. The location/opening-date info it carried now lives in
-// the eyebrow above the headline and in the Practical Launch Details
-// section (#details), so nothing it said is lost, just not duplicated here.
+// the eyebrow above the headline and in the Hours & Pricing section
+// (#details), so nothing it said is lost, just not duplicated here.
+//
+// 2026-12 homepage shorten: both buttons and the "No commitment..."
+// disclaimer line removed. "Join Our Interest List" already lives in the
+// sticky header at every width (including a compact mobile version, see
+// Nav.tsx), so repeating it here just added a second identical control and
+// a second analytics event for the same click. "See Our Approach" is gone
+// too since Our Approach is now the very next section — no jump needed.
+// The disclaimer text itself wasn't deleted, it moved down to the
+// interest-list section (FamilyInterestSection.tsx's reassurance box
+// already carried the same sentiment, so nothing new had to be written).
+// Bottom padding trimmed accordingly, since the hero now ends right after
+// the "diagnosis not required" line instead of a button row plus caption.
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-peach-100 via-cream to-cream">
-      <div className="mx-auto max-w-content px-6 pb-16 pt-8 sm:px-8 sm:pt-10 lg:pb-24 lg:pt-16">
+      <div className="mx-auto max-w-content px-6 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-10 lg:pb-16 lg:pt-16">
         {/* max-w-4xl (not max-w-3xl) specifically because "Meaningful
             connection." at lg:text-6xl (60px) measures ~795px wide — a
             max-w-3xl (768px) column wrapped it into two lines on desktop,
@@ -20,7 +27,7 @@ export default function Hero() {
             line at a casual glance even when it isn't). max-w-4xl (896px)
             clears that with margin at every width from 1024px up. */}
         <div className="max-w-4xl">
-          <span className="eyebrow">Coming to the Boise metro area in 2027</span>
+          <span className="eyebrow">Boise metro area &middot; Opening planned for 2027</span>
 
           {/* Each phrase is its own line rather than a wrapped sentence, so
               the mobile base size can be picked specifically to keep
@@ -52,37 +59,14 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 text-xl text-ink-700">
-            The Day House is an adult day program for people who need more
-            support than staying home alone can provide and want to continue
-            living in their own homes.
-          </p>
-
-          <p className="mt-4 text-lg text-ink-700">
-            Designed with adults living with memory loss and dementia in
-            mind, The Day House provides an engaging, supported day while
-            family caregivers have dependable time for work, appointments,
-            rest, and everything else life requires.
+            The Day House is an adult day program for people who need
+            daytime support to keep living at home. It&rsquo;s designed with
+            adults living with memory loss and dementia in mind, with
+            meaningful things to do and time back for family caregivers.
           </p>
 
           <p className="mt-4 text-lg font-semibold text-sage-700">
             A dementia diagnosis is not required.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <Link
-              href="/#interest"
-              className="btn-primary"
-              onClick={() => track("hero_interest_click", { location: "hero_primary" })}
-            >
-              Join Our Interest List
-            </Link>
-            <Link href="/#approach" className="btn-secondary">
-              See Our Approach
-            </Link>
-          </div>
-
-          <p className="mt-4 text-sm text-ink-500">
-            No commitment. Receive opening updates and help shape the program.
           </p>
         </div>
       </div>

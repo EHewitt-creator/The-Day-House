@@ -13,7 +13,10 @@ const FamilyInterestForm = dynamic(() => import("@/components/family-interest/Fa
 export default function FamilyInterestSection() {
   return (
     <section id="interest" className="scroll-mt-28 bg-cream-100">
-      <div className="section grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
+      {/* Top trimmed to pair with the FAQ's own trimmed bottom on the
+          other side of that boundary. Bottom left at the default — the
+          boundary into the footer below wasn't flagged. */}
+      <div className="section !pt-8 sm:!pt-12 grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
         <div>
           <span className="eyebrow">Interest List</span>
           <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">

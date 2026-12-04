@@ -1,21 +1,29 @@
-// The single, combined philosophy section for the shortened pre-launch
-// homepage — replaces the previous three separate sections (Pillars.tsx's
-// "Why The Day House", a "What Members Can Expect" treatment, and
-// DayInLife.tsx's "How a Day Works"), which are no longer rendered here.
-// Both of those components are still used by /our-approach and are left
-// untouched — only the homepage stopped importing them.
+import Image from "next/image";
+import Link from "next/link";
+import founderPhoto from "@/public/founders/elvina-and-robbin-home.jpg";
+
+// The combined philosophy + founders section for the shortened pre-launch
+// homepage. Previously these were two separate sections (this one, plus a
+// standalone FounderLine.tsx) — 2026-12 homepage shorten folded the
+// founder teaser into the bottom of this one instead, since both were
+// short, both were about trust rather than logistics, and stacking them
+// back to back read as two half-empty sections rather than one solid one.
+// FounderLine.tsx itself is untouched and still exported; it's just no
+// longer imported from page.tsx. Pillars.tsx and DayInLife.tsx remain
+// unused here too, for /our-approach only, same as before this change.
 //
-// Deliberately no cards, tiles, icons, numbered steps, or mock schedule —
-// the primary statement is the visual anchor, not a grid of content.
+// The pull-quote h2 is kept exactly as written — it's the one line of this
+// section that was explicitly called out to preserve word-for-word. The
+// body under it is new copy (a single concrete example) replacing the
+// previous two paragraphs, which covered similar ground at greater length.
 export default function OurApproach() {
   return (
     <section id="approach" className="scroll-mt-28 bg-sage-50">
-      {/* Bottom padding only (not top, which pairs with Hero above and
-          wasn't flagged) trimmed from the default .section lg:py-28 —
-          brings the gap into Program Details from 224px down to ~176px,
-          matching the LaunchRoadmap-to-FamilyInterestSection boundary,
-          the largest of the gaps already judged to look right. */}
-      <div className="section !pb-12 sm:!pb-16">
+      {/* Top trimmed to pair with Program Details' own trimmed bottom on
+          the other side of that boundary. Bottom was already trimmed
+          earlier (2026-12 wordiness audit) and is unrelated to this
+          change — the Our Approach → FAQ boundary itself wasn't flagged. */}
+      <div className="section !pb-12 !pt-8 sm:!pb-16 sm:!pt-12">
         <span className="eyebrow">Our Approach</span>
 
         <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-16">
@@ -24,20 +32,35 @@ export default function OurApproach() {
             them occupied.
           </h2>
 
-          <div className="space-y-4 text-lg text-ink-700">
-            <p>
-              At The Day House, members can choose from meaningful
-              activities, movement, music, gardening, creative projects,
-              shared meals, conversation, or a quieter pace.
+          <p className="text-lg text-ink-700">
+            A day might start with coffee and conversation, followed by a
+            walk, time in the garden, or a creative project. There&rsquo;s
+            room to join in, choose something different, or take a quiet
+            break.
+          </p>
+        </div>
+
+        {/* Founder teaser, folded in from the former FounderLine.tsx.
+            Photo first on mobile (stacked), photo at ~40% of the row from
+            md: up — same proportions as before, now just living inside
+            this section's own padding instead of a separate one. */}
+        <div className="mt-12 grid items-center gap-8 border-t border-ink/10 pt-10 md:grid-cols-[2fr_3fr] md:gap-12">
+          <Image
+            src={founderPhoto}
+            alt="Elvina and Robbin Hewitt, founders of The Day House"
+            className="aspect-[4/3] w-full rounded-xl2 object-cover"
+            placeholder="blur"
+            sizes="(min-width: 768px) 40vw, 100vw"
+          />
+          <div>
+            <p className="text-lg text-ink-700">
+              The Day House was founded by Elvina Hewitt, RN, MBA, and
+              Robbin Hewitt, after careers in emergency care, aging
+              services, and healthcare operations.
             </p>
-            <p>
-              We believe members are more than their diagnoses. Everything is
-              designed around what each person can do, enjoy, and
-              contribute, so The Day House feels like somewhere worth going,
-              where they matter, not simply somewhere they need to be. That
-              means a more engaging day for members and dependable time away
-              for family caregivers.
-            </p>
+            <Link href="/about" className="btn-ghost mt-3">
+              Meet the founders →
+            </Link>
           </div>
         </div>
       </div>

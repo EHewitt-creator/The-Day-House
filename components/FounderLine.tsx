@@ -2,6 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import founderPhoto from "@/public/founders/elvina-and-robbin-home.jpg";
 
+// Not currently rendered on the homepage (2026-12 homepage shorten folded
+// its photo, a shortened intro, and the About link directly into
+// OurApproach.tsx instead, so the two short sections became one). Kept
+// here unused rather than deleted.
+//
 // Deliberately compact — the full founder story (belief, origin, philosophy,
 // individual bios) lives on /about now, not here. This is a single trust
 // teaser plus a link, not a section to fill space. Copy rewritten 2026-09 to

@@ -1,3 +1,8 @@
+// Not currently rendered on the homepage (2026-12 homepage shorten removed
+// it from page.tsx to cut page length) — kept here unused rather than
+// deleted or moved, in case it's brought back once there's real
+// opening-progress news (a signed lease, a milestone completing) to show.
+//
 // A compact, connected timeline showing where The Day House is in the
 // opening process, placed right before the interest-list section so it
 // builds confidence just before asking someone to sign up. Deliberately

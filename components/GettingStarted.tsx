@@ -1,3 +1,8 @@
+// Not currently rendered on the homepage (2026-12 homepage shorten removed
+// it from page.tsx to cut page length — its content largely duplicated
+// Program Details' "Who it's for" and the new FAQ's care-fit answer).
+// Kept here unused rather than deleted.
+//
 // A pre-launch "how it will work" explainer, sitting right after Program
 // Details so a visitor who now knows what the program offers and costs
 // gets an answer to the next question: how do I actually get my loved one
@@ -65,11 +70,12 @@ export default function GettingStarted() {
         <div className="mt-8 max-w-2xl rounded-xl2 border border-ink/10 bg-sage-50 p-6">
           <h3 className="text-base font-semibold text-ink">Who qualifies</h3>
           <p className="mt-2 text-base text-ink-700">
-            A formal dementia diagnosis isn’t required. The program is designed with memory
-            loss and dementia in mind, and welcomes any adult who needs daytime support to
-            continue living at home. Participants must be able to bear weight for supported
-            transfers and participate safely in a shared setting; fit is assessed
-            individually. We recommend attending at least two days a week.
+            See{" "}
+            <a href="#details" className="font-semibold text-sage-700 underline underline-offset-2">
+              Program Details
+            </a>{" "}
+            above for who the program is designed for. We recommend attending at least two
+            days a week.
           </p>
         </div>
       </div>
