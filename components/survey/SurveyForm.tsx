@@ -111,9 +111,9 @@ export default function SurveyForm() {
       <FamilyInterestStepTwo value={survey} onChange={(patch) => setSurvey((prev) => ({ ...prev, ...patch }))} />
 
       <div className="mt-10 border-t border-ink/10 pt-8">
-        <h3 className="text-lg font-semibold text-ink">
+        <h2 className="text-lg font-semibold text-ink">
           How can we reach you? <span className="font-normal text-ink-500">(optional)</span>
-        </h3>
+        </h2>
         <p className="mt-1 text-sm text-ink-500">
           Leave this blank to answer anonymously, or share a way to reach you
           if you&rsquo;re open to a follow-up question.

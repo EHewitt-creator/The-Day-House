@@ -57,14 +57,14 @@ export default function GettingStarted() {
                 {item.step}
               </span>
               <h3 className="mt-2 font-serif text-lg font-semibold text-ink">{item.title}</h3>
-              <p className="mt-2 text-sm text-ink-700">{item.description}</p>
+              <p className="mt-2 text-base text-ink-700">{item.description}</p>
             </li>
           ))}
         </ol>
 
         <div className="mt-8 max-w-2xl rounded-xl2 border border-ink/10 bg-sage-50 p-6">
           <h3 className="text-base font-semibold text-ink">Who qualifies</h3>
-          <p className="mt-2 text-sm text-ink-700">
+          <p className="mt-2 text-base text-ink-700">
             A formal dementia diagnosis isn’t required. The program is designed with memory
             loss and dementia in mind, and welcomes any adult who needs daytime support to
             continue living at home. Participants must be able to bear weight for supported

@@ -140,7 +140,7 @@ export default function ProgramDetails() {
 
           <div className="mt-6 max-w-2xl">
             <h4 className="text-base font-semibold text-ink">Need more time?</h4>
-            <p className="mt-1 text-sm text-ink-500">
+            <p className="mt-1 text-base text-ink-500">
               Additional time within regular operating hours may be arranged
               in advance for{" "}
               <strong className="font-semibold text-ink-700">
@@ -160,7 +160,7 @@ export default function ProgramDetails() {
               actionable yes for families who have it. */}
           <div className="mt-6 max-w-2xl">
             <h4 className="text-base font-semibold text-ink">Payment</h4>
-            <p className="mt-1 text-sm text-ink-500">
+            <p className="mt-1 text-base text-ink-500">
               The Day House is private pay. We don&rsquo;t currently accept
               Medicaid, but we&rsquo;re glad to work with your family to see
               whether your long-term care insurance policy can help cover
