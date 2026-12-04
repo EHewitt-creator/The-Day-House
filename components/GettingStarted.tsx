@@ -1,0 +1,67 @@
+// A pre-launch "how it will work" explainer, sitting right after Program
+// Details so a visitor who now knows what the program offers and costs
+// gets an answer to the next question: how do I actually get my loved one
+// in. Written entirely in future tense — "we'll invite you to visit," not
+// "book your visit" — since there's no physical location yet (see
+// LaunchRoadmap.tsx: tours and enrollment come after the space is secured
+// and prepared). Every fact here already exists elsewhere on the site
+// (Program Details' participant fit, the interest list itself); this just
+// explains the process, it doesn't introduce new policy, apart from the
+// 2-day attendance recommendation the user gave directly.
+const STEPS: { step: string; title: string; description: string }[] = [
+  {
+    step: "Step 1",
+    title: "Join our interest list",
+    description:
+      "Share a bit about your loved one’s needs. We’ll reach out as enrollment opens.",
+  },
+  {
+    step: "Step 2",
+    title: "Tour and conversation",
+    description:
+      "Once we’re open, we’ll invite you to visit, meet our team, and talk through whether The Day House is the right fit.",
+  },
+  {
+    step: "Step 3",
+    title: "Enrollment",
+    description:
+      "If it’s a good fit, we’ll walk you through scheduling, Full Day or Half Day, and getting started.",
+  },
+];
+
+export default function GettingStarted() {
+  return (
+    <section id="getting-started" className="scroll-mt-28">
+      <div className="section">
+        <span className="eyebrow">Before We Open</span>
+        <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">How it will work</h2>
+        <p className="mt-4 max-w-2xl text-base text-ink-500">
+          We’re not open yet, but here’s what to expect once we are.
+        </p>
+
+        <ol className="mt-10 grid gap-6 sm:grid-cols-3">
+          {STEPS.map((item) => (
+            <li key={item.step} className="rounded-xl2 border border-ink/10 p-6">
+              <span className="text-sm font-semibold uppercase tracking-wide text-terracotta-700">
+                {item.step}
+              </span>
+              <h3 className="mt-2 font-serif text-lg font-semibold text-ink">{item.title}</h3>
+              <p className="mt-2 text-sm text-ink-700">{item.description}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-8 max-w-2xl rounded-xl2 border border-ink/10 bg-sage-50 p-6">
+          <h3 className="text-base font-semibold text-ink">Who qualifies</h3>
+          <p className="mt-2 text-sm text-ink-700">
+            A formal dementia diagnosis isn’t required. The program is designed with memory
+            loss and dementia in mind, and welcomes any adult who needs daytime support to
+            continue living at home. Participants must be able to bear weight for supported
+            transfers and participate safely in a shared setting; fit is assessed
+            individually. We recommend attending at least two days a week.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

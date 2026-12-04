@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import OurApproach from "@/components/OurApproach";
 import ProgramDetails from "@/components/ProgramDetails";
+import GettingStarted from "@/components/GettingStarted";
 import FamilyInterestSection from "@/components/family-interest/FamilyInterestSection";
 import FounderLine from "@/components/FounderLine";
 import LaunchRoadmap from "@/components/LaunchRoadmap";
@@ -78,6 +79,7 @@ export default function HomePage() {
       <Hero />
       <OurApproach />
       <ProgramDetails />
+      <GettingStarted />
       <FounderLine />
       <LaunchRoadmap />
       <FamilyInterestSection />
