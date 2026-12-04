@@ -26,17 +26,17 @@ export default function OurApproach() {
 
           <div className="space-y-4 text-lg text-ink-700">
             <p>
-              At The Day House, members are more than their diagnosis. They
-              can choose from meaningful activities, movement, music,
-              gardening, creative projects, shared meals, conversation, or a
-              quieter pace.
+              At The Day House, members can choose from meaningful
+              activities, movement, music, gardening, creative projects,
+              shared meals, conversation, or a quieter pace.
             </p>
             <p>
-              Everything is designed around what each person can do, enjoy,
-              and contribute, so The Day House feels like somewhere worth
-              going, somewhere they matter, not simply somewhere they need to
-              be. That means a more engaging day for members and dependable
-              time away for family caregivers.
+              We believe members are more than their diagnoses. Everything is
+              designed around what each person can do, enjoy, and
+              contribute, so The Day House feels like somewhere worth going,
+              where they matter, not simply somewhere they need to be. That
+              means a more engaging day for members and dependable time away
+              for family caregivers.
             </p>
           </div>
         </div>
