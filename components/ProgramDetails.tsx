@@ -150,6 +150,23 @@ export default function ProgramDetails() {
               <strong className="font-semibold text-ink-700">$200</strong>.
             </p>
           </div>
+
+          {/* Private pay, framed around what we are rather than what we're
+              not — doesn't mention Medicaid or state licensing status, see
+              the 2026-12 discussion: that's a factual, unremarkable choice
+              for a non-medical private-pay program, but stated baldly on a
+              site it can read as a red flag to a visitor who lacks that
+              context. LTC insurance is mentioned because it's a genuine,
+              actionable yes for families who have it. */}
+          <div className="mt-6 max-w-2xl">
+            <h4 className="text-base font-semibold text-ink">Payment</h4>
+            <p className="mt-1 text-sm text-ink-500">
+              The Day House is private pay. We don&rsquo;t currently accept
+              Medicaid, but we&rsquo;re glad to work with your family to see
+              whether your long-term care insurance policy can help cover
+              the cost.
+            </p>
+          </div>
         </div>
 
         <dl className="divide-y divide-ink/10 border-t border-ink/10">
