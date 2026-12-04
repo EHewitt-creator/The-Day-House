@@ -47,7 +47,7 @@ const FOUNDERS_JSON_LD = {
       honorificSuffix: "RN, MBA",
       jobTitle: "Founder & Owner",
       description:
-        "Founder & Owner of The Day House. Fourteen years in emergency nursing and leadership, followed by work in aging services, health technology, and product development.",
+        "Founder & Owner of The Day House. Fourteen years in emergency nursing and leadership, followed by work in aging services, health technology, and product development. Dementia Friend and Teepa Snow Inspired Certification.",
       worksFor: { "@id": `${SITE_URL}/#organization` },
       alumniOf: [
         { "@type": "CollegeOrUniversity", name: "Brown University" },
@@ -61,7 +61,7 @@ const FOUNDERS_JSON_LD = {
       name: "Robbin Hewitt",
       jobTitle: "Co-Founder",
       description:
-        "Co-Founder of The Day House. Nearly 20 years as a firefighter-paramedic with the City and County of San Francisco. Certified Dementia Care Navigator with Positive Approach to Care training.",
+        "Co-Founder of The Day House. Nearly 20 years as a firefighter-paramedic with the City and County of San Francisco. Certified Dementia Care Navigator with Teepa Snow Inspired Certification.",
       worksFor: { "@id": `${SITE_URL}/#organization` },
     },
   ],
@@ -111,10 +111,24 @@ export default function AboutPage() {
             </p>
           </div>
 
+          {/* 2026-12: the source file itself is now a pre-cropped 4:3
+              head-and-shoulders frame (was a tall 1000x1328 portrait that
+              rendered noticeably taller than the text beside it, leaving a
+              block of empty space below the copy and adding to page
+              length). Cropping the actual file, rather than leaning on
+              object-position to frame a portrait source inside a landscape
+              box, is what let this go tighter — less background on the
+              sides — while still keeping both of their full heads in
+              frame with a little headroom, matching the crop the user
+              approved. aspect-[4/3] + object-cover stay on as a safety net
+              (matches the ratio already used for photos elsewhere on the
+              site, in DayInLife.tsx and the former FounderLine.tsx) in
+              case this file is ever swapped for one that isn't already
+              exactly 4:3. */}
           <Image
             src={elvinaAndRobbinPhoto}
             alt="Elvina and Robbin Hewitt, co-founders of The Day House"
-            className="w-full rounded-xl2 object-cover"
+            className="aspect-[4/3] w-full rounded-xl2 object-cover"
             placeholder="blur"
             sizes="(min-width: 1024px) 50vw, 100vw"
           />
@@ -258,6 +272,8 @@ export default function AboutPage() {
               <ul className="mt-3 space-y-1.5 text-base text-ink-700">
                 <li>14 years emergency nursing &amp; leadership</li>
                 <li>Aging services, health technology &amp; product development</li>
+                <li>Dementia Friend</li>
+                <li>Teepa Snow Inspired Certification</li>
                 <li>Brown University · NYU Nursing · UC Berkeley Haas</li>
               </ul>
             </div>
@@ -276,7 +292,7 @@ export default function AboutPage() {
                 <li>Nearly 20 years as a San Francisco firefighter-paramedic</li>
                 <li>Thousands of calls in people&rsquo;s homes and communities</li>
                 <li>Dementia care &amp; community response</li>
-                <li>Certified Dementia Care Navigator · Positive Approach to Care training</li>
+                <li>Certified Dementia Care Navigator · Teepa Snow Inspired Certification</li>
               </ul>
             </div>
           </div>
