@@ -37,8 +37,13 @@ export default function GettingStarted() {
           between two full-weight sections (Program Details and the
           founder line), and the default padding on both sides of it was
           stacking into roughly 224px of pure whitespace above and below,
-          visibly more than the rest of the page. */}
-      <div className="section !py-12 sm:!py-16">
+          visibly more than the rest of the page. Top trimmed further than
+          bottom (!pt-8 sm:!pt-12 vs !pb-12 sm:!pb-16) — even after the
+          first pass the gap into Program Details still read as too much,
+          so this side now matches FounderLine.tsx's bottom padding,
+          bringing that boundary to the tightest already-accepted gap on
+          the page (~112px) rather than inventing a new, smaller one. */}
+      <div className="section !pt-8 !pb-12 sm:!pt-12 sm:!pb-16">
         <span className="eyebrow">Before We Open</span>
         <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">How it will work</h2>
         <p className="mt-4 max-w-2xl text-base text-ink-500">
