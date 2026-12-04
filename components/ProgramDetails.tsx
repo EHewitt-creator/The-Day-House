@@ -82,7 +82,13 @@ function DetailRow({ term, description }: { term: string; description: string })
 export default function ProgramDetails() {
   return (
     <section id="details" className="scroll-mt-28">
-      <div className="section">
+      {/* Bottom padding only (not top) reduced from the default .section
+          lg:py-28 — this section now leads into How it will work
+          (GettingStarted.tsx), which already uses a smaller !py-12 sm:!py-16
+          to avoid double-padding; trimming just the bottom here keeps that
+          boundary tight without touching the top, which still pairs with
+          Our Approach's own bottom padding above it. */}
+      <div className="section !pb-12 sm:!pb-16">
         <span className="eyebrow">Current Launch Plan</span>
         <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">
           The details families need.
