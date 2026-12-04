@@ -40,11 +40,14 @@ const SCHEDULE_OPTIONS: {
 ];
 
 // Three short decision points, each one or two sentences — these answer
-// "can we actually use this" at a glance. The fuller versions of Payment
-// and Transportation (LTC insurance, ride resources) live in the FAQ;
-// Care fit's fuller version (plus medication and personal-care detail)
-// also lives there. The Payment row links straight to its FAQ answer
-// since that's the single most common follow-up question.
+// "can we actually use this" at a glance. The fuller version of Payment
+// (LTC insurance detail) lives in the FAQ; Care fit's fuller version
+// (plus medication and personal-care detail) also lives there. Payment
+// links straight to its FAQ answer since that's the single most common
+// follow-up question. Transportation links straight to the Caregiver
+// Resources ride-options category instead of routing through the FAQ's
+// own (more general) transportation answer, since that's the one most
+// families will actually want next.
 const DECISION_POINTS: { term: string; description: ReactNode }[] = [
   {
     term: "Payment",
@@ -63,7 +66,18 @@ const DECISION_POINTS: { term: string; description: ReactNode }[] = [
   },
   {
     term: "Transportation",
-    description: "Families arrange transportation at launch.",
+    description: (
+      <>
+        Families arrange transportation at launch.{" "}
+        <a
+          href="/caregiver-resources#home-meals-rides"
+          className="font-semibold text-sage-700 underline underline-offset-2"
+        >
+          Explore ride options
+        </a>
+        .
+      </>
+    ),
   },
   {
     term: "Care fit",

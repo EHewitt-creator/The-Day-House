@@ -12,6 +12,7 @@ import {
 import StartHereCard from "@/components/caregiver-resources/StartHereCard";
 import ResourceAccordion from "@/components/caregiver-resources/ResourceAccordion";
 import ResourceItem from "@/components/caregiver-resources/ResourceItem";
+import HashAccordionOpener from "@/components/caregiver-resources/HashAccordionOpener";
 import workbookCover from "@/public/resources/navigating-dementia-workbook-cover.png";
 
 export const metadata = pageMetadata({
@@ -31,6 +32,7 @@ export default function CaregiverResourcesPage() {
           __html: JSON.stringify(breadcrumbJsonLd("Caregiver Resources", "/caregiver-resources")),
         }}
       />
+      <HashAccordionOpener />
 
       {/* 1. Page intro */}
       <span className="eyebrow">Caregiver Resources</span>
@@ -95,7 +97,11 @@ export default function CaregiverResourcesPage() {
         </h2>
         <div className="mt-5">
           {RESOURCE_SECTIONS.map((sectionItem) => (
-            <ResourceAccordion key={sectionItem.id} question={sectionItem.question}>
+            <ResourceAccordion
+              key={sectionItem.id}
+              id={sectionItem.id}
+              question={sectionItem.question}
+            >
               {sectionItem.items.map((item) => (
                 <ResourceItem key={item.org ?? item.linkLabel} item={item} />
               ))}

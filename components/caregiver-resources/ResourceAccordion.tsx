@@ -13,14 +13,19 @@ import type { ReactNode } from "react";
 // <details> trigger exists today — contained to this component instead of
 // widening a global rule for one new use.
 export default function ResourceAccordion({
+  id,
   question,
   children,
 }: {
+  id?: string;
   question: string;
   children: ReactNode;
 }) {
   return (
-    <details className="group border-b border-ink/10 py-5 first:border-t">
+    <details
+      id={id}
+      className="group scroll-mt-28 border-b border-ink/10 py-5 first:border-t"
+    >
       <summary
         className="flex cursor-pointer list-none items-center justify-between gap-4 rounded text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-600"
       >
