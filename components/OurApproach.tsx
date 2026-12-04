@@ -10,7 +10,12 @@
 export default function OurApproach() {
   return (
     <section id="approach" className="scroll-mt-28 bg-sage-50">
-      <div className="section">
+      {/* Bottom padding only (not top, which pairs with Hero above and
+          wasn't flagged) trimmed from the default .section lg:py-28 —
+          brings the gap into Program Details from 224px down to ~176px,
+          matching the LaunchRoadmap-to-FamilyInterestSection boundary,
+          the largest of the gaps already judged to look right. */}
+      <div className="section !pb-12 sm:!pb-16">
         <span className="eyebrow">Our Approach</span>
 
         <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-16">
