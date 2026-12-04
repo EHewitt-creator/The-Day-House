@@ -32,7 +32,13 @@ const STEPS: { step: string; title: string; description: string }[] = [
 export default function GettingStarted() {
   return (
     <section id="getting-started" className="scroll-mt-28">
-      <div className="section">
+      {/* Reduced padding (matches LaunchRoadmap.tsx) rather than the
+          default .section py-28 at the lg breakpoint — this section sits
+          between two full-weight sections (Program Details and the
+          founder line), and the default padding on both sides of it was
+          stacking into roughly 224px of pure whitespace above and below,
+          visibly more than the rest of the page. */}
+      <div className="section !py-12 sm:!py-16">
         <span className="eyebrow">Before We Open</span>
         <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">How it will work</h2>
         <p className="mt-4 max-w-2xl text-base text-ink-500">
