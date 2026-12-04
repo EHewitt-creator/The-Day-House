@@ -7,25 +7,16 @@ import { track } from "@/lib/analytics";
 
 // Careers remains reachable from the footer only — see Footer.tsx's
 // "Explore" list — kept out of this primary nav to keep it focused on the
-// homepage's own sections plus Resources, About, and Contact. Contact
-// added 2026-11 right after About. Resources added 2026-12 (links to
-// /caregiver-resources); placed right after Hours & Pricing rather than
-// appended last, since it's a useful page whether or not a visitor ever
-// uses The Day House, and reads naturally right after "what we offer" and
-// before "who we are." Label stays short ("Resources," not "Caregiver
-// Resources") because the longer label wraps this nav onto two lines at
-// the 1024px breakpoint where it first switches from the mobile menu to
-// this horizontal layout — tested 2026-12. Both styled as plain nav links
-// like their neighbors, not a second button (Join Our Interest List stays
-// the only CTA here).
+// site's main pages: Home, Resources, About, and Contact.
 //
-// "Program Details" renamed to "Hours & Pricing" (2026-12 homepage
-// shorten) to match what the section now actually leads with. The href
-// stays /#details — the anchor itself wasn't renamed, so any existing
-// link to it still works.
+// 2026-12: dropped the "Our Approach" (/#approach) and "Hours & Pricing"
+// (/#details) homepage-anchor links and added an explicit "Home" link in
+// their place, trimming this nav to the site's four main pages. Both
+// anchors still exist on the homepage itself (Program Details' "Payment
+// and coverage details" link still jumps to #faq-payment, etc.) — only
+// the nav entries were removed, so nothing else needs to change.
 const NAV_LINKS = [
-  { href: "/#approach", label: "Our Approach" },
-  { href: "/#details", label: "Hours & Pricing" },
+  { href: "/", label: "Home" },
   { href: "/caregiver-resources", label: "Resources" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
