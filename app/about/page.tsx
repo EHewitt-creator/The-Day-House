@@ -45,9 +45,9 @@ const FOUNDERS_JSON_LD = {
       "@id": `${SITE_URL}/about#elvina-hewitt`,
       name: "Elvina Hewitt",
       honorificSuffix: "RN, MBA",
-      jobTitle: "Founder & Owner",
+      jobTitle: "Co-Founder",
       description:
-        "Founder & Owner of The Day House. Fourteen years in emergency nursing and leadership, followed by work in aging services, health technology, and product development. Dementia Friend and Teepa Snow Inspired Certification.",
+        "Co-Founder of The Day House. Fourteen years in emergency nursing and leadership, followed by work in aging services, health technology, and product development. Dementia Friend and Teepa Snow Inspired Certification.",
       worksFor: { "@id": `${SITE_URL}/#organization` },
       alumniOf: [
         { "@type": "CollegeOrUniversity", name: "Brown University" },
@@ -262,13 +262,13 @@ export default function AboutPage() {
             <div>
               <Image
                 src={elvinaPhoto}
-                alt="Elvina Hewitt, RN, MBA, Founder & Owner of The Day House"
+                alt="Elvina Hewitt, RN, MBA, Co-Founder of The Day House"
                 className="h-32 w-32 rounded-full object-cover"
                 placeholder="blur"
                 sizes="128px"
               />
               <h3 className="mt-5 text-xl font-semibold">Elvina Hewitt, RN, MBA</h3>
-              <p className="text-base font-medium text-terracotta-700">Founder &amp; Owner</p>
+              <p className="text-base font-medium text-terracotta-700">Co-Founder</p>
               <ul className="mt-3 space-y-1.5 text-base text-ink-700">
                 <li>14 years emergency nursing &amp; leadership</li>
                 <li>Aging services, health technology &amp; product development</li>
