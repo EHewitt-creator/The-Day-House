@@ -9,15 +9,56 @@ import type { ReactNode } from "react";
 // description) moved into HomeFAQ.tsx below. Nothing was deleted, only
 // shortened on this page and kept in full one click away.
 //
-// "Who it's for" keeps the same wording it's always had — that fact didn't
-// change, only its neighbors did. Location and Opening are no longer
-// repeated here: Opening ("2027") and the general area ("Boise metro
-// area") are already in the Hero eyebrow, so restating them here would be
-// the exact kind of duplication this change was meant to remove. What
-// wasn't previously stated anywhere — that the exact address isn't locked
-// in yet — is called out explicitly in the intro line below instead.
-const WHO_ITS_FOR =
-  "Adults who need daytime support to continue living at home. The program is designed with memory loss and dementia in mind, but a diagnosis is not required.";
+// 2026-12: rewritten from a single generic sentence ("Adults who need
+// daytime support to continue living at home...") to concrete, recognizable
+// signs, since the old version just restated the Hero's three facts in the
+// same order and said nothing new — a family skimming both sections saw
+// the same sentence twice. This version is meant to let someone recognize
+// their own situation ("yes, that's my person") rather than describe the
+// program from the outside. The four signs are drawn from NADSA's own
+// "who adult day services are for" guidance (as summarized by AARP's adult
+// day care overview) — paraphrased into our own wording, not copied, and
+// chosen to cover routine/memory confusion, isolation, safety alone, and a
+// general fit for structured activity, in that order.
+// The diagnosis line stays a separate sentence/paragraph on purpose: it's
+// a reassurance, not another sign, and risks getting lost if it's tacked
+// onto the end of the signs sentence instead of given its own line.
+// Location and Opening still aren't repeated here — Opening ("2027") and
+// the general area ("Boise metro area") are already in the Hero eyebrow,
+// so restating them here would be the exact kind of duplication this
+// rewrite was meant to remove.
+//
+// The AARP "Learn more" link opens in a new tab (target="_blank" +
+// rel="noopener noreferrer") since it leaves the site, matching the
+// external-link convention already used for resource links in
+// ResourceItem.tsx — unlike the Payment and Transportation links below,
+// which stay in-tab since they only jump elsewhere on this same site.
+const WHO_ITS_FOR: ReactNode = (
+  <>
+    <p>
+      The Day House may be a good fit if your loved one has trouble keeping
+      track of a routine or what day it is, seems isolated and could use
+      regular company, isn&rsquo;t always safe left alone for long
+      stretches, or would do well with structured activities that keep
+      them engaged.
+    </p>
+    <p className="mt-3">
+      The program is designed with memory loss and dementia in mind, but a
+      diagnosis is not required.
+    </p>
+    <p className="mt-3">
+      <a
+        href="https://www.aarp.org/caregiving/home-care/adult-day-care/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-sage-700 underline underline-offset-2"
+      >
+        Learn more about adult day care
+      </a>{" "}
+      from AARP.
+    </p>
+  </>
+);
 
 const SCHEDULE_OPTIONS: {
   label: string;

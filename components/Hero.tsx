@@ -13,8 +13,16 @@
 // The disclaimer text itself wasn't deleted, it moved down to the
 // interest-list section (FamilyInterestSection.tsx's reassurance box
 // already carried the same sentiment, so nothing new had to be written).
-// Bottom padding trimmed accordingly, since the hero now ends right after
-// the "diagnosis not required" line instead of a button row plus caption.
+//
+// 2026-12: the "designed with memory loss and dementia in mind" / "a
+// dementia diagnosis is not required" facts moved down to Hours & Pricing's
+// "Who It's For" row, which now states them alongside concrete, recognizable
+// signs instead of restating them here too — this section and that one were
+// saying the same three facts in the same order, so a family skimming both
+// saw it twice. This paragraph keeps the plainer "what this is" framing;
+// "Who It's For" is where someone actually checks whether it's their
+// situation. Bottom padding trimmed accordingly, since the hero now ends
+// right after this one paragraph instead of a longer stack.
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-peach-100 via-cream to-cream">
@@ -60,13 +68,9 @@ export default function Hero() {
 
           <p className="mt-6 text-xl text-ink-700">
             The Day House is an adult day program for people who need
-            daytime support to keep living at home. It&rsquo;s designed with
-            adults living with memory loss and dementia in mind, with
-            meaningful things to do and time back for family caregivers.
-          </p>
-
-          <p className="mt-4 text-lg font-semibold text-sage-700">
-            A dementia diagnosis is not required.
+            daytime support to keep living at home. Structured, social days
+            with meaningful things to do, and real time back for the people
+            who care for them.
           </p>
         </div>
       </div>
