@@ -43,10 +43,10 @@ const FAQ_ITEMS: { id?: string; question: string; answer: ReactNode }[] = [
       <p>
         We&rsquo;ll provide gentle, respectful support with everyday needs,
         including meal setup and eating cues, toileting schedules, and
-        bathroom assistance as needed. We plan to assist with
-        self-administered medications based on each member&rsquo;s care
-        plan, but medication administration will not be offered at launch.
-        Fit is assessed individually.
+        bathroom assistance as needed. Medication reminders will be offered
+        at launch, with additional assistance available if a family
+        requests it, though we don&rsquo;t plan to offer medication
+        administration at launch. Fit is assessed individually.
       </p>
     ),
   },

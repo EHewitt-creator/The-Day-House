@@ -123,7 +123,7 @@ const DECISION_POINTS: { term: string; description: ReactNode }[] = [
   {
     term: "Care fit",
     description:
-      "Members must be able to bear weight for supported transfers and participate safely in a shared setting. No medication administration at launch.",
+      "Members must be able to bear weight for supported transfers and participate safely in a shared setting. Medication reminders offered at launch, with assistance available on request.",
   },
 ];
 
